@@ -1,0 +1,50 @@
+configuration:
+  accounts:
+    name: SIP accounts
+    description: One account per monitored line.
+    fields:
+      id:
+        name: Line ID
+        description: Unique permanent ID consisting of lowercase letters, digits and underscores.
+      name:
+        name: Line name
+        description: Name shown in Home Assistant entities.
+      uri:
+        name: SIP address
+        description: Full SIP account address, e.g. sip:monitor@fritz.box.
+      registrar:
+        name: SIP registrar
+        description: SIP URI of the phone system or registration server.
+      username:
+        name: Username
+        description: SIP authentication username.
+      password:
+        name: Password
+        description: SIP authentication password.
+      transport:
+        name: SIP transport
+        description: UDP, TCP or TLS.
+      proxy:
+        name: SIP proxy
+        description: Optional outbound SIP proxy URI.
+  mqtt_host:
+    name: MQTT broker
+    description: Leave blank to use the MQTT service provided by Supervisor.
+  mqtt_port:
+    name: MQTT port
+  mqtt_username:
+    name: MQTT username
+  mqtt_password:
+    name: MQTT password
+  mqtt_tls:
+    name: MQTT TLS
+  mqtt_topic:
+    name: MQTT topic prefix
+  discovery_prefix:
+    name: MQTT discovery prefix
+  sip_port:
+    name: Local SIP port
+    description: The first SIP process uses this port for UDP and TCP, the next for TLS. Additional processes use automatically assigned ports.
+  ring_timeout:
+    name: Maximum ringing duration
+    description: Seconds before a pending ringing transaction is ended locally.

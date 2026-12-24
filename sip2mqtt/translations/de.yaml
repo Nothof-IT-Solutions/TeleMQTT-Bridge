@@ -1,0 +1,50 @@
+configuration:
+  accounts:
+    name: SIP-Konten
+    description: Ein Konto pro zu überwachender Leitung.
+    fields:
+      id:
+        name: Leitungs-ID
+        description: Eindeutige unveränderliche ID aus Kleinbuchstaben, Zahlen und Unterstrichen.
+      name:
+        name: Leitungsname
+        description: Name, der in den Home-Assistant-Entitäten erscheint.
+      uri:
+        name: SIP-Adresse
+        description: Vollständige SIP-Adresse des Kontos, z. B. sip:monitor@fritz.box.
+      registrar:
+        name: SIP-Registrar
+        description: Adresse der Telefonanlage bzw. des Registrierungsservers als SIP-URI.
+      username:
+        name: Benutzername
+        description: SIP-Authentifizierungsbenutzername.
+      password:
+        name: Passwort
+        description: SIP-Authentifizierungspasswort.
+      transport:
+        name: SIP-Transport
+        description: UDP, TCP oder TLS.
+      proxy:
+        name: SIP-Proxy
+        description: Optionaler ausgehender SIP-Proxy als SIP-URI.
+  mqtt_host:
+    name: MQTT-Broker
+    description: Leer lassen, um die MQTT-Verbindung automatisch vom Supervisor zu erhalten.
+  mqtt_port:
+    name: MQTT-Port
+  mqtt_username:
+    name: MQTT-Benutzername
+  mqtt_password:
+    name: MQTT-Passwort
+  mqtt_tls:
+    name: MQTT-TLS
+  mqtt_topic:
+    name: MQTT-Topic-Präfix
+  discovery_prefix:
+    name: MQTT-Discovery-Präfix
+  sip_port:
+    name: Lokaler SIP-Port
+    description: Der erste SIP-Prozess verwendet diesen Port für UDP und TCP, den nächsten für TLS. Weitere Prozesse verwenden automatisch freie Ports.
+  ring_timeout:
+    name: Maximale Klingeldauer
+    description: Zeit in Sekunden bis zum lokalen Beenden einer ausstehenden Klingeltransaktion.

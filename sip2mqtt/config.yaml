@@ -1,0 +1,48 @@
+name: TeleMQTT-Bridge
+version: "1.0.0"
+slug: sip2mqtt
+description: Passive SIP-Anrufsignalisierung über MQTT
+url: https://github.com/Nothof-IT-Solutions/TeleMQTT-Bridge
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+host_network: true
+ingress: true
+ingress_port: 0
+panel_icon: mdi:phone-sync
+panel_title: TeleMQTT-Bridge
+panel_admin: true
+services:
+  - mqtt:want
+options:
+  accounts: []
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  mqtt_tls: false
+  mqtt_topic: sip2mqtt
+  discovery_prefix: homeassistant
+  sip_port: 5068
+  ring_timeout: 180
+schema:
+  accounts:
+    - id: match(^[a-z0-9_]+$)
+      name: str
+      uri: str
+      registrar: str
+      username: str
+      password: password
+      transport: list(udp|tcp|tls)
+      proxy: str?
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_username: str
+  mqtt_password: password
+  mqtt_tls: bool
+  mqtt_topic: str
+  discovery_prefix: str
+  sip_port: port
+  ring_timeout: int(10,3600)

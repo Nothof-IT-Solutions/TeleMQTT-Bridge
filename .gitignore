@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+options.json
+last_calls.json
+call_history.sqlite3
+call_history.sqlite3-*

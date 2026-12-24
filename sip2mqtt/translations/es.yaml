@@ -1,0 +1,50 @@
+configuration:
+  accounts:
+    name: Cuentas SIP
+    description: Una cuenta por línea supervisada.
+    fields:
+      id:
+        name: ID de línea
+        description: ID único y permanente compuesto por minúsculas, números y guiones bajos.
+      name:
+        name: Nombre de línea
+        description: Nombre mostrado en las entidades de Home Assistant.
+      uri:
+        name: Dirección SIP
+        description: Dirección SIP completa de la cuenta, p. ej. sip:monitor@fritz.box.
+      registrar:
+        name: Registrador SIP
+        description: URI SIP del sistema telefónico o servidor de registro.
+      username:
+        name: Usuario
+        description: Usuario de autenticación SIP.
+      password:
+        name: Contraseña
+        description: Contraseña de autenticación SIP.
+      transport:
+        name: Transporte SIP
+        description: UDP, TCP o TLS.
+      proxy:
+        name: Proxy SIP
+        description: URI opcional del proxy SIP saliente.
+  mqtt_host:
+    name: Broker MQTT
+    description: Dejar vacío para usar el servicio MQTT proporcionado por Supervisor.
+  mqtt_port:
+    name: Puerto MQTT
+  mqtt_username:
+    name: Usuario MQTT
+  mqtt_password:
+    name: Contraseña MQTT
+  mqtt_tls:
+    name: TLS MQTT
+  mqtt_topic:
+    name: Prefijo de temas MQTT
+  discovery_prefix:
+    name: Prefijo de descubrimiento MQTT
+  sip_port:
+    name: Puerto SIP local
+    description: El primer proceso SIP usa este puerto para UDP y TCP, el siguiente para TLS. Los procesos adicionales usan puertos automáticos.
+  ring_timeout:
+    name: Duración máxima del timbre
+    description: Segundos hasta finalizar localmente una transacción de llamada pendiente.

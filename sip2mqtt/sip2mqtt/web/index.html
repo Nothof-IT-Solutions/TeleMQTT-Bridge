@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>TeleMQTT-Bridge · Administration</title>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="locales.js"></script>
+    <script defer src="i18n.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="icon.png" alt="" width="44" height="44">
+                <div><strong>TeleMQTT-<wbr>Bridge</strong><span>Administration</span></div>
+            </div>
+            <nav aria-label="Administration">
+                <button class="nav-link selected" data-tab="overview" aria-current="page">
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#chart_multiple"/></svg>
+                    Übersicht
+                </button>
+                <button class="nav-link" data-tab="sip">
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#call"/></svg>
+                    SIP-Konten
+                </button>
+                <button class="nav-link" data-tab="history">
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#history"/></svg>
+                    Historie
+                </button>
+                <button class="nav-link" data-tab="mqtt">
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#share"/></svg>
+                    MQTT
+                </button>
+                <button class="nav-link" data-tab="network">
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#server"/></svg>
+                    Netzwerk
+                </button>
+            </nav>
+            <label class="language-picker"><span>Sprache</span><select id="language-select"></select></label>
+            <div class="sidebar-footer">
+                <span class="status-dot" id="sidebar-dot"></span>
+                <div><span id="sidebar-status">Verbindung wird hergestellt</span><small id="version"></small></div>
+            </div>
+        </aside>
+
+        <main>
+            <header class="page-header">
+                <div>
+                    <p class="breadcrumb">Administration <span>›</span> <span id="breadcrumb">Übersicht</span></p>
+                    <h1 id="page-title">Statusübersicht</h1>
+                    <p id="page-description">Verbindungen und Anrufe aller überwachten Leitungen.</p>
+                </div>
+                <div class="monitor-badge" id="monitor-badge" aria-live="polite">
+                    <span class="status-dot"></span><span id="monitor-label">Verbinde …</span>
+                </div>
+            </header>
+
+            <section id="message" class="message" hidden role="status" aria-live="polite"></section>
+            <section id="overview-panel" class="panel">
+                <div class="summary-grid overview-summary">
+                    <article class="summary">
+                        <span class="summary-icon"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#call"/></svg></span>
+                        <div><span class="summary-label">Registrierte SIP-Konten</span><strong id="registered-count">–</strong><small id="registered-detail" class="summary-caption"></small></div>
+                    </article>
+                    <article class="summary">
+                        <span class="summary-icon purple"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#share"/></svg></span>
+                        <div><span class="summary-label">MQTT-Verbindung</span><strong class="summary-text" id="mqtt-state">–</strong><small id="mqtt-broker-detail" class="summary-caption"></small></div>
+                    </article>
+                    <article class="summary">
+                        <span class="summary-icon teal"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#call_inbound"/></svg></span>
+                        <div><span class="summary-label">Aktuelle Anrufe</span><strong id="active-call-count">–</strong><small id="active-call-detail" class="summary-caption"></small></div>
+                    </article>
+                </div>
+                <div class="card mqtt-overview">
+                    <div class="mqtt-overview-info">
+                        <span class="summary-icon purple"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#share"/></svg></span>
+                        <div><h2>MQTT-Broker</h2><p id="mqtt-overview-address">Verbindungsstatus wird geladen …</p></div>
+                    </div>
+                    <div class="connection-detail"><span id="mqtt-badge" class="connection-badge"><span class="status-dot"></span><span>Unbekannt</span></span><p id="mqtt-overview-reason"></p><small id="mqtt-overview-updated"></small></div>
+                </div>
+                <div class="section-title overview-heading">
+                    <div><h2>Leitungsstatus</h2><p id="overview-updated" role="status">Live-Status wird geladen …</p></div>
+                    <button class="button secondary" type="button" id="refresh-overview"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#arrow_clockwise"/></svg> Aktualisieren</button>
+                </div>
+                <div id="overview-lines" class="overview-lines">
+                    <section class="card loading"><span class="spinner"></span> Status wird geladen …</section>
+                </div>
+            </section>
+
+            <section id="history-panel" class="panel" hidden>
+                <div class="card history-toolbar">
+                    <div class="history-count-box">
+                        <span class="summary-icon"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#history"/></svg></span>
+                        <div><span class="summary-label">Gespeicherte Anrufe</span><strong id="history-grand-total">–</strong></div>
+                    </div>
+                    <label class="history-filter">Leitung
+                        <select id="history-line-filter"><option value="">Alle Leitungen</option></select>
+                    </label>
+                    <button class="button secondary" type="button" id="refresh-history">
+                        <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#arrow_clockwise"/></svg> Aktualisieren
+                    </button>
+                    <div class="history-filters">
+                        <label class="history-search">Anrufer suchen
+                            <span class="history-search-field"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#search"/></svg><input id="history-search" type="search" placeholder="Name oder Rufnummer" maxlength="250" autocomplete="off"></span>
+                        </label>
+                        <label>Von <input id="history-from" type="date"></label>
+                        <label>Bis <input id="history-to" type="date"></label>
+                        <button class="button secondary" type="button" id="history-reset">Filter zurücksetzen</button>
+                    </div>
+                </div>
+                <div class="section-title history-section-title">
+                    <div><h2>Anrufliste</h2><p id="history-result-count">Anrufhistorie wird geladen …</p></div>
+                    <button class="button danger-secondary" type="button" id="delete-line-history" disabled title="Eine Leitung auswählen"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#delete"/></svg> Leitungshistorie löschen</button>
+                </div>
+                <div id="history-feedback" class="message" role="status" hidden></div>
+                <div id="history-error" class="message error" role="alert" hidden></div>
+                <section id="history-loading" class="card loading" role="status"><span class="spinner"></span> Anrufhistorie wird geladen …</section>
+                <div id="history-empty" class="card overview-empty" hidden>
+                    <h2>Keine Anrufe vorhanden</h2>
+                    <p id="history-empty-description">Eingehende Anrufe werden hier automatisch gespeichert.</p>
+                </div>
+                <section id="history-results" class="card history-table-card" hidden>
+                    <table class="history-table" aria-label="Gespeicherte Anrufe">
+                        <thead><tr><th scope="col">Beginn</th><th scope="col">Leitung</th><th scope="col">Anrufer</th><th scope="col">Status</th><th scope="col">Ende</th><th scope="col"><span class="sr-only">SIP-Details</span></th></tr></thead>
+                        <tbody id="history-rows"></tbody>
+                    </table>
+                    <div class="history-pagination">
+                        <span id="history-page-info">Seite 1 von 1</span>
+                        <div class="actions">
+                            <button class="button secondary" type="button" id="history-prev" disabled>‹ Zurück</button>
+                            <button class="button secondary" type="button" id="history-next" disabled>Weiter ›</button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section id="loading" class="card loading" aria-live="polite" hidden>
+                <span class="spinner"></span> Einstellungen werden geladen …
+            </section>
+
+            <form id="settings-form" hidden novalidate>
+                <section id="sip-panel" class="panel">
+                    <div class="summary-grid">
+                        <article class="summary">
+                            <span class="summary-icon"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#call"/></svg></span>
+                            <div><span class="summary-label">SIP-Konten</span><strong id="account-count">0</strong></div>
+                        </article>
+                        <article class="summary">
+                            <span class="summary-icon purple"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#share"/></svg></span>
+                            <div><span class="summary-label">MQTT-Broker</span><strong class="summary-text" id="broker-summary">Automatisch</strong></div>
+                        </article>
+                        <article class="summary">
+                            <span class="summary-icon teal"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#clock"/></svg></span>
+                            <div><span class="summary-label">Klingeldauer</span><strong><span id="timeout-summary">180</span> <small>s</small></strong></div>
+                        </article>
+                    </div>
+                    <div class="section-title">
+                        <div><h2>Leitungen</h2><p>Jedes Konto erhält eigene Home-Assistant-Entitäten.</p></div>
+                        <button class="button primary" id="add-account" type="button"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#add"/></svg> Konto hinzufügen</button>
+                    </div>
+                    <div class="accounts-layout">
+                        <section class="card account-list" id="account-list" aria-label="SIP-Konten"></section>
+                        <section class="card account-editor" id="account-editor" aria-label="Leitung bearbeiten"></section>
+                    </div>
+                </section>
+
+                <section id="mqtt-panel" class="panel" hidden>
+                    <section class="card">
+                        <div class="card-heading"><h2>Broker-Verbindung</h2><p>Verbindungsdaten zum MQTT-Broker.</p></div>
+                        <div class="note"><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#info"/></svg><span>Ohne Broker-Adresse verwendet TeleMQTT-Bridge automatisch den vom Home-Assistant-Supervisor bereitgestellten MQTT-Dienst.</span></div>
+                        <div class="fields">
+                            <label>Broker-Adresse <input data-setting="mqtt_host" placeholder="Automatisch (Supervisor)" autocomplete="off"></label>
+                            <label>Port <input data-setting="mqtt_port" type="number" min="1" max="65535"></label>
+                            <label>Benutzername <input data-setting="mqtt_username" autocomplete="off"></label>
+                            <label>Passwort <div class="password-field"><input data-setting="mqtt_password" type="password" autocomplete="new-password"><button type="button" class="password-toggle" data-toggle-password aria-label="Passwort anzeigen">Anzeigen</button></div></label>
+                        </div>
+                        <label class="switch-row"><div><strong>TLS-Verschlüsselung</strong><span>Verschlüsselte MQTT-Verbindung verwenden.</span></div><input type="checkbox" class="switch" data-setting="mqtt_tls"></label>
+                    </section>
+                    <section class="card">
+                        <div class="card-heading"><h2>Topics &amp; Discovery</h2><p>MQTT-Topics und automatische Home-Assistant-Entitäten.</p></div>
+                        <div class="fields">
+                            <label>MQTT-Topic-Präfix <input data-setting="mqtt_topic" required spellcheck="false"><small>Präfix aller Anruf- und Status-Nachrichten.</small></label>
+                            <label>Discovery-Präfix <input data-setting="discovery_prefix" required spellcheck="false"><small>Standardwert: homeassistant</small></label>
+                        </div>
+                    </section>
+                </section>
+
+                <section id="network-panel" class="panel" hidden>
+                    <section class="card">
+                        <div class="card-heading"><h2>SIP-Netzwerk</h2><p>Lokale Ports und Verhalten bei offenen Klingeltransaktionen.</p></div>
+                        <div class="fields">
+                            <label>Lokaler SIP-Port <input data-setting="sip_port" type="number" min="1" max="65534"><small>Der erste SIP-Prozess verwendet diesen Port für UDP und TCP sowie den folgenden für TLS. Weitere Prozesse verwenden automatisch freie Ports.</small></label>
+                            <label>Maximale Klingeldauer (Sekunden) <input data-setting="ring_timeout" type="number" min="10" max="3600"><small>Nach Ablauf beendet die App eine offene Klingeltransaktion lokal.</small></label>
+                        </div>
+                    </section>
+                </section>
+
+                <div class="save-bar">
+                    <div class="save-status"><span class="status-dot" id="dirty-dot"></span><span id="dirty-label">Gespeichert</span></div>
+                    <div class="actions">
+                        <button type="button" class="button secondary" id="discard" disabled>Verwerfen</button>
+                        <button type="submit" class="button primary" id="save" disabled><svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#checkmark"/></svg> Speichern &amp; anwenden</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+    <dialog id="call-details-dialog" class="details-dialog" aria-labelledby="call-details-title">
+        <div class="details-shell">
+            <header class="details-header">
+                <div>
+                    <p class="breadcrumb"><span id="call-details-origin">Statusübersicht</span> <span>›</span> Anrufdetails</p>
+                    <h2 id="call-details-title">Anrufdetails</h2>
+                    <p id="call-details-subtitle"></p>
+                </div>
+                <button class="button secondary details-close" id="close-call-details" type="button" aria-label="Anrufdetails schließen" autofocus>
+                    <svg class="fluent-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#dismiss"/></svg>
+                </button>
+            </header>
+            <section id="call-details-loading" class="details-loading" role="status"><span class="spinner"></span> SIP-Informationen werden geladen …</section>
+            <section id="call-details-error" class="message error details-message" role="alert" hidden></section>
+            <nav id="call-details-nav" class="details-nav" aria-label="Anrufdetails" hidden>
+                <button class="button secondary" type="button" data-detail-section="call-info-section">Anrufinformationen</button>
+                <button class="button secondary" type="button" data-detail-section="sip-headers-section">SIP-Header</button>
+                <button class="button secondary" type="button" data-detail-section="sip-invite-section">SIP-Nachricht</button>
+            </nav>
+            <div id="call-details-content" class="details-content" hidden>
+                <div id="call-details-notice" class="note details-notice" hidden></div>
+                <section id="call-info-section" class="details-section">
+                    <h3>Anrufinformationen</h3>
+                    <dl id="call-metadata" class="metadata-list"></dl>
+                </section>
+                <section id="sip-headers-section" class="details-section">
+                    <div class="details-section-heading"><h3>SIP-Header</h3><span id="header-count" class="details-count"></span></div>
+                    <div class="sip-headers-wrap">
+                        <table class="sip-headers">
+                            <thead><tr><th scope="col">Header</th><th scope="col">Wert</th></tr></thead>
+                            <tbody id="sip-header-rows"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="details-section">
+                    <div class="details-section-heading"><h3>Nachrichteninhalt (Body)</h3><button class="button secondary copy-button" type="button" data-copy="body">Kopieren</button></div>
+                    <pre id="sip-body" class="sip-message" tabindex="0"></pre>
+                </section>
+                <section id="sip-invite-section" class="details-section">
+                    <div class="details-section-heading"><h3>Vollständige SIP-INVITE-Nachricht</h3><button class="button secondary copy-button" type="button" data-copy="raw_invite">Kopieren</button></div>
+                    <pre id="sip-raw-invite" class="sip-message" tabindex="0"></pre>
+                </section>
+                <section id="sip-end-section" class="details-section" hidden>
+                    <div class="details-section-heading"><h3>Vollständige SIP-Abschlussnachricht</h3><button class="button secondary copy-button" type="button" data-copy="raw_end_message">Kopieren</button></div>
+                    <pre id="sip-raw-end" class="sip-message" tabindex="0"></pre>
+                </section>
+            </div>
+            <footer class="details-footer">
+                <span id="call-copy-status" role="status"></span>
+                <button class="button secondary" id="close-call-details-footer" type="button">Schließen</button>
+            </footer>
+        </div>
+    </dialog>
+    <dialog id="delete-history-dialog" class="details-dialog confirmation-dialog" aria-labelledby="delete-history-title" aria-describedby="delete-history-description">
+        <div class="details-shell">
+            <header class="details-header">
+                <div><h2 id="delete-history-title">Anruf löschen</h2><p id="delete-history-description"></p></div>
+            </header>
+            <div class="confirmation-content">
+                <p>Die Löschung kann nicht rückgängig gemacht werden.</p>
+                <div id="delete-history-error" class="message error" role="alert" hidden></div>
+            </div>
+            <footer class="details-footer confirmation-footer">
+                <button class="button secondary" id="cancel-delete-history" type="button" autofocus>Abbrechen</button>
+                <button class="button danger-primary" id="confirm-delete-history" type="button">Endgültig löschen</button>
+            </footer>
+        </div>
+    </dialog>
+</body>
+</html>
