@@ -1,5 +1,5 @@
 name: TeleMQTT-Bridge
-version: "1.0.0"
+version: "1.0.1"
 slug: sip2mqtt
 description: Passive SIP-Anrufsignalisierung über MQTT
 url: https://github.com/Nothof-IT-Solutions/TeleMQTT-Bridge
@@ -12,7 +12,7 @@ host_network: true
 ingress: true
 ingress_port: 0
 panel_icon: mdi:phone-sync
-panel_title: TeleMQTT-Bridge
+panel_title: Telefonie
 panel_admin: true
 services:
   - mqtt:want

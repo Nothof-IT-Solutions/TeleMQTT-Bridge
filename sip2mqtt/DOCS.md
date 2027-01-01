@@ -18,7 +18,7 @@ Alternativ lässt sich das Repository manuell im App-Store hinzufügen.
 4. **Weboberfläche öffnen** wählen und die SIP-Konten sowie die MQTT-Verbindung einrichten.
 5. In Home Assistant die MQTT-Integration mit demselben Broker verbinden und die automatische Erkennung (MQTT Discovery) aktivieren.
 
-Über **In Seitenleiste anzeigen** lässt sich die Administration direkt aus der Home-Assistant-Navigation öffnen. Der Zugriff erfolgt über die Home-Assistant-Anmeldung für Administratoren.
+Über **In Seitenleiste anzeigen** lässt sich die Administration unter dem Eintrag **Telefonie** direkt aus der Home-Assistant-Navigation öffnen. Der Zugriff erfolgt über die Home-Assistant-Anmeldung für Administratoren.
 
 ## Einrichtung
 

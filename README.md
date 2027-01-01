@@ -22,7 +22,7 @@ To add the repository manually:
 4. Select **Open web UI** and configure your SIP accounts and MQTT connection.
 5. Connect the Home Assistant MQTT integration to the same broker and enable MQTT discovery.
 
-Enable **Show in sidebar** to access the administration interface directly from Home Assistant. Access is restricted to authenticated Home Assistant administrators.
+Enable **Show in sidebar** to access the administration interface under **Telefonie** directly from Home Assistant. Access is restricted to authenticated Home Assistant administrators.
 
 ## Configuration
 

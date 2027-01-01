@@ -20,7 +20,7 @@ RUN python -c "import pjsua2"
 
 FROM python:3.12-slim-bookworm
 ARG BUILD_ARCH
-ARG BUILD_VERSION=1.0.0
+ARG BUILD_VERSION=1.0.1
 RUN apt-get update && apt-get install -y --no-install-recommends libssl3 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/

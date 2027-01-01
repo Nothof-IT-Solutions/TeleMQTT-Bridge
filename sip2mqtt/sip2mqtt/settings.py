@@ -4,7 +4,7 @@ import re
 
 
 APP_NAME = "TeleMQTT-Bridge"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TRANSPORT_NAMES = ("udp", "tcp", "tls")
 
 
